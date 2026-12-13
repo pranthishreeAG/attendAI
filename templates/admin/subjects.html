@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Subject Management | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar"><div><h1>Subject Management</h1><p class="muted">Create and edit subjects.</p></div></header>
+<section class="split-grid">
+    <div class="content-card"><h2>Create subject</h2><form id="adminSubjectCreate"><label for="adminSubjectName">Name</label><input id="adminSubjectName" maxlength="100" required><label for="adminSubjectCode">Code</label><input id="adminSubjectCode" maxlength="30" required><button type="submit" class="btn btn-primary">Create subject</button></form></div>
+    <div class="content-card"><h2>Edit subject</h2><form id="adminSubjectEdit"><label for="adminSubjectSelect">Subject</label><select id="adminSubjectSelect" required></select><label for="adminSubjectEditName">Name</label><input id="adminSubjectEditName" maxlength="100" required><label for="adminSubjectEditCode">Code</label><input id="adminSubjectEditCode" maxlength="30" required><button type="submit" class="btn btn-secondary">Save changes</button></form></div>
+</section>
+<p id="adminSubjectMessage" class="message"></p>
+<section class="content-card"><h2>Subjects</h2><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Code</th><th>Action</th></tr></thead><tbody id="adminSubjectTable"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
+{% endblock %}

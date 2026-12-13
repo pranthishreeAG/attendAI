@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Classroom Management | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar"><div><h1>Classroom Management</h1><p class="muted">Create and edit classrooms.</p></div></header>
+<section class="split-grid">
+    <div class="content-card"><h2>Create classroom</h2><form id="adminClassroomCreate"><label for="adminClassroomName">Name</label><input id="adminClassroomName" maxlength="100" required><label for="adminClassroomSection">Section</label><input id="adminClassroomSection" maxlength="50"><button type="submit" class="btn btn-primary">Create classroom</button></form></div>
+    <div class="content-card"><h2>Edit classroom</h2><form id="adminClassroomEdit"><label for="adminClassroomSelect">Classroom</label><select id="adminClassroomSelect" required></select><label for="adminClassroomEditName">Name</label><input id="adminClassroomEditName" maxlength="100" required><label for="adminClassroomEditSection">Section</label><input id="adminClassroomEditSection" maxlength="50"><button type="submit" class="btn btn-secondary">Save changes</button></form></div>
+</section>
+<p id="adminClassroomMessage" class="message"></p>
+<section class="content-card"><h2>Classrooms</h2><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Section</th><th>Students</th><th>Action</th></tr></thead><tbody id="adminClassroomTable"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section>
+{% endblock %}

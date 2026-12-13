@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Reports | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Reports</h1>
+        <p class="muted">Attendance percentage is classes attended divided by confirmed classes for the selected subject.</p>
+    </div>
+</header>
+
+<section class="content-card">
+    <form id="reportForm" class="form-grid">
+        <div>
+            <label for="reportClassroom">Classroom</label>
+            <select id="reportClassroom" name="classroom_id" required></select>
+        </div>
+        <div>
+            <label for="reportSubject">Subject</label>
+            <select id="reportSubject" name="subject_id" required></select>
+        </div>
+        <div>
+            <label for="reportFrom">From</label>
+            <input id="reportFrom" type="date" name="from_date">
+        </div>
+        <div>
+            <label for="reportTo">To</label>
+            <input id="reportTo" type="date" name="to_date">
+        </div>
+        <button type="submit" class="btn btn-primary">Generate report</button>
+        <button type="button" class="btn btn-secondary" id="exportReport">Export CSV</button>
+    </form>
+    <p id="reportMessage" class="message"></p>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <h2>Attendance summary</h2>
+        <p id="reportMeta" class="muted"></p>
+    </div>
+    <div id="reportChart" class="chart-list"></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th><th>USN</th><th>Conducted</th><th>Attended</th><th>Absent</th><th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable"><tr><td colspan="6">Choose a classroom and subject.</td></tr></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Teacher Assignments | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar"><div><h1>Teacher Assignments</h1><p class="muted">Assign active teachers to classrooms and subjects.</p></div></header>
+<section class="content-card">
+    <h2>Create assignment</h2>
+    <form id="adminAssignmentForm" class="form-grid">
+        <div><label for="adminAssignmentTeacher">Teacher</label><select id="adminAssignmentTeacher" required></select></div>
+        <div><label for="adminAssignmentClassroom">Classroom</label><select id="adminAssignmentClassroom" required></select></div>
+        <div><label for="adminAssignmentSubject">Subject</label><select id="adminAssignmentSubject" required></select></div>
+        <button type="submit" class="btn btn-primary">Assign teacher</button>
+    </form>
+    <p id="adminAssignmentMessage" class="message"></p>
+</section>
+<section class="content-card">
+    <h2>Edit assignment</h2>
+    <form id="adminAssignmentEdit" class="form-grid">
+        <div><label for="adminAssignmentSelect">Assignment</label><select id="adminAssignmentSelect" required></select></div>
+        <div><label for="adminAssignmentEditTeacher">Teacher</label><select id="adminAssignmentEditTeacher" required></select></div>
+        <div><label for="adminAssignmentEditClassroom">Classroom</label><select id="adminAssignmentEditClassroom" required></select></div>
+        <div><label for="adminAssignmentEditSubject">Subject</label><select id="adminAssignmentEditSubject" required></select></div>
+        <button type="submit" class="btn btn-secondary">Save assignment</button>
+    </form>
+</section>
+<section class="content-card"><h2>Assignments</h2><div class="table-wrapper"><table><thead><tr><th>Teacher</th><th>Classroom</th><th>Subject</th><th>Action</th></tr></thead><tbody id="adminAssignmentTable"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></section>
+{% endblock %}

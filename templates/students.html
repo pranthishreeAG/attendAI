@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Students | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Students</h1>
+        {% if session.get("role") == "administrator" %}
+        <p class="muted">Register each student once. The reference photo is converted into a numerical face embedding and stored in MySQL.</p>
+        {% else %}
+        <p class="muted">Review registered students and their enrollment status.</p>
+        {% endif %}
+    </div>
+</header>
+
+{% if session.get("role") == "administrator" %}
+<section class="content-card">
+    <h2>Register a student</h2>
+    <form id="studentForm" class="form-grid">
+        <div>
+            <label for="studentName">Student name</label>
+            <input id="studentName" type="text" name="name" maxlength="100" required>
+        </div>
+        <div>
+            <label for="studentUsn">USN</label>
+            <input id="studentUsn" type="text" name="usn" maxlength="30" required>
+        </div>
+        <div>
+            <label for="studentClassroom">Classroom</label>
+            <select id="studentClassroom" name="classroom_id" required>
+                <option value="">Loading classrooms...</option>
+            </select>
+        </div>
+        <div>
+            <label for="studentSemester">Semester</label>
+            <input id="studentSemester" type="text" name="semester" maxlength="30" placeholder="Optional, for example 5">
+        </div>
+        <div>
+            <label for="studentPhoto">Reference photo</label>
+            <input id="studentPhoto" type="file" name="reference_photo" accept=".jpg,.jpeg,.png,.webp" required>
+        </div>
+        <div class="consent-row">
+            <label class="check-label">
+                <input type="checkbox" name="consent" value="yes" required>
+                The student has consented to facial recognition for attendance.
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="studentSubmit">Register and create embedding</button>
+    </form>
+    <p id="studentMessage" class="message"></p>
+</section>
+{% endif %}
+
+<section class="content-card">
+    <div class="section-heading">
+        <h2>Registered students</h2>
+        <button class="btn btn-secondary" type="button" onclick="loadStudents()">Refresh</button>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>USN</th><th>Classroom</th><th>Semester</th><th>Face data</th>
+                    {% if session.get("role") == "administrator" %}<th>Actions</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody id="studentsTable">
+                <tr><td colspan="{% if session.get('role') == 'administrator' %}7{% else %}6{% endif %}">Loading students...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% if session.get("role") == "administrator" %}
+<section class="content-card">
+    <h2>Edit student</h2>
+    <form id="editStudentForm" class="form-grid">
+        <div>
+            <label for="editStudentId">Student</label>
+            <select id="editStudentId" required>
+                <option value="">Select a student</option>
+            </select>
+        </div>
+        <div>
+            <label for="editName">Name</label>
+            <input id="editName" type="text" required>
+        </div>
+        <div>
+            <label for="editUsn">USN</label>
+            <input id="editUsn" type="text" required>
+        </div>
+        <div>
+            <label for="editClassroom">Classroom</label>
+            <select id="editClassroom" required></select>
+        </div>
+        <div>
+            <label for="editSemester">Semester</label>
+            <input id="editSemester" type="text">
+        </div>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+    </form>
+    <p id="editStudentMessage" class="message"></p>
+</section>
+
+<section class="content-card">
+    <h2>Replace facial photo</h2>
+    <p class="muted">A new embedding is created only when the photograph changes.</p>
+    <form id="photoForm" class="form-grid">
+        <div>
+            <label for="photoStudentId">Student</label>
+            <select id="photoStudentId" required></select>
+        </div>
+        <div>
+            <label for="replacementPhoto">New photo</label>
+            <input id="replacementPhoto" type="file" accept=".jpg,.jpeg,.png,.webp" required>
+        </div>
+        <div class="consent-row">
+            <label class="check-label">
+                <input type="checkbox" id="photoConsent" value="yes" required>
+                The student has consented to this updated photo.
+            </label>
+        </div>
+        <button type="submit" class="btn btn-secondary">Update embedding</button>
+    </form>
+    <p id="photoMessage" class="message"></p>
+</section>
+{% endif %}
+{% endblock %}

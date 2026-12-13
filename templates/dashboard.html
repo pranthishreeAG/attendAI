@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted">Overview of your classes, students and confirmed attendance.</p>
+    </div>
+    <div class="teacher-info" id="teacherBadge">Teacher portal</div>
+</header>
+
+<section class="stats-grid">
+    <div class="stat-card"><p>Students</p><h2 id="studentCount">--</h2></div>
+    <div class="stat-card"><p>Classrooms</p><h2 id="classroomCount">--</h2></div>
+    <div class="stat-card"><p>Subjects</p><h2 id="subjectCount">--</h2></div>
+    <div class="stat-card"><p>Average attendance</p><h2 id="attendancePercent">--</h2></div>
+</section>
+
+<section class="content-card">
+    <h2>Quick actions</h2>
+    <div class="quick-actions">
+        <a href="/students" class="action-card">
+            <h3>View students</h3>
+            <p>Browse students in your assigned classrooms.</p>
+        </a>
+        <a href="/classrooms" class="action-card">
+            <h3>Classrooms and subjects</h3>
+            <p>View your assigned classrooms and subjects.</p>
+        </a>
+        <a href="/attendance" class="action-card">
+            <h3>Take attendance</h3>
+            <p>Upload a classroom photo, review matches, then confirm.</p>
+        </a>
+        <a href="/reports" class="action-card">
+            <h3>View reports</h3>
+            <p>Check percentages and export a CSV file.</p>
+        </a>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2>Recent sessions</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Classroom</th><th>Subject</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentSessions">
+                <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p id="dashboardMessage" class="message"></p>
+</section>
+{% endblock %}

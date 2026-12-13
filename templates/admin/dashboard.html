@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Administrator Dashboard | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Administrator Dashboard</h1>
+        <p class="muted">Manage teacher accounts and account access.</p>
+    </div>
+    <div class="teacher-info" id="adminBadge">Administrator portal</div>
+</header>
+
+<section class="stats-grid admin-stats-grid">
+    <div class="stat-card"><p>Teachers</p><h2 id="adminTeacherCount">--</h2></div>
+    <div class="stat-card"><p>Active</p><h2 id="adminActiveCount">--</h2></div>
+    <div class="stat-card"><p>Inactive</p><h2 id="adminInactiveCount">--</h2></div>
+    <div class="stat-card"><p>Students</p><h2 id="adminStudentCount">--</h2></div>
+    <div class="stat-card"><p>Classrooms</p><h2 id="adminClassroomCount">--</h2></div>
+    <div class="stat-card"><p>Subjects</p><h2 id="adminSubjectCount">--</h2></div>
+    <div class="stat-card"><p>Confirmed sessions</p><h2 id="adminConfirmedCount">--</h2></div>
+</section>
+
+<section class="content-card">
+    <h2>Quick actions</h2>
+    <div class="quick-actions admin-quick-actions">
+        <a href="/admin/teachers" class="action-card">
+            <h3>Manage teachers</h3>
+            <p>Create accounts, search teachers and change account status.</p>
+        </a>
+        <a href="/admin/reports" class="action-card">
+            <h3>View reports</h3>
+            <p>Review system-wide attendance by classroom, subject and teacher.</p>
+        </a>
+    </div>
+</section>
+<p id="adminDashboardMessage" class="message"></p>
+{% endblock %}

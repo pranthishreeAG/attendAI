@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Classrooms | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Classrooms and subjects</h1>
+        <p class="muted">View your assigned classrooms, students, and subjects. Attendance is stored separately for every subject.</p>
+    </div>
+</header>
+
+<section class="content-card">
+    <div class="section-heading">
+        <h2>Your classrooms</h2>
+        <button class="btn btn-secondary" type="button" onclick="loadClassrooms()">Refresh</button>
+    </div>
+    <div id="classroomList" class="classroom-grid">
+        <p>Loading classrooms...</p>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2>Students in a classroom</h2>
+    <form id="classroomStudentsForm" class="inline-form">
+        <select id="selectedClassroomId" required></select>
+        <button class="btn btn-secondary" type="submit">View students</button>
+    </form>
+    <p id="classroomMessage" class="message"></p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>USN</th><th>Face data</th></tr></thead>
+            <tbody id="classroomStudentsTable">
+                <tr><td colspan="4">Select a classroom.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2>Subject links</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Subject</th><th>Code</th><th>Classroom</th><th>Section</th></tr></thead>
+            <tbody id="subjectTable"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

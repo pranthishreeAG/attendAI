@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Attendance | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Attendance</h1>
+        <p class="muted">Upload a classroom photograph. Detected faces are converted to embeddings and compared numerically with registered students. Nothing is saved as final attendance until you confirm it.</p>
+    </div>
+</header>
+
+<section class="content-card">
+    <h2>1. Upload a classroom photograph</h2>
+    <form id="attendanceUploadForm">
+        <div class="form-grid">
+            <div>
+                <label for="attendanceClassroom">Classroom</label>
+                <select id="attendanceClassroom" name="classroom_id" required></select>
+            </div>
+            <div>
+                <label for="attendanceSubject">Subject</label>
+                <select id="attendanceSubject" name="subject_id" required></select>
+            </div>
+            <div>
+                <label for="attendanceDate">Date</label>
+                <input id="attendanceDate" type="date" name="attendance_date" required>
+            </div>
+            <div>
+                <label for="attendanceFiles">Photographs</label>
+                <input id="attendanceFiles" type="file" name="files" accept=".jpg,.jpeg,.png,.webp" multiple required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="uploadButton">Process photograph</button>
+    </form>
+    <p id="attendanceMessage" class="message"></p>
+</section>
+
+<section class="content-card">
+    <h2>2. Review recognition</h2>
+    <form id="sessionForm" class="inline-form">
+        <input type="number" id="sessionId" min="1" placeholder="Session ID" required>
+        <button type="submit" class="btn btn-secondary">Load session</button>
+    </form>
+    <div id="sessionDetails" class="review-summary"></div>
+    <div id="faceDiagnostics" class="review-summary"></div>
+    <form id="confirmForm">
+        <div id="confirmationRecords"><p>No session loaded.</p></div>
+        <button type="submit" class="btn btn-primary">Confirm attendance</button>
+    </form>
+    <p id="confirmMessage" class="message"></p>
+</section>
+
+<section id="unknownFaceReview" class="content-card unknown-face-review" hidden>
+    <h2>Unknown faces</h2>
+    <p class="muted">These faces are shown for review only. They cannot be assigned to students or marked present here.</p>
+    <div id="unknownFaceList" class="unknown-face-list"></div>
+</section>
+
+<section class="content-card">
+    <h2>Confirmed records</h2>
+    <p class="muted">Search confirmed records for an assigned class. Choose Present or Absent, then save the status to correct a record.</p>
+    <form id="recordsForm" class="form-grid">
+        <div>
+            <label for="recordsClassroom">Classroom</label>
+            <select id="recordsClassroom" name="classroom_id" required></select>
+        </div>
+        <div>
+            <label for="recordsSubject">Subject</label>
+            <select id="recordsSubject" name="subject_id" required></select>
+        </div>
+        <div>
+            <label for="recordsDate">Date</label>
+            <input id="recordsDate" type="date" name="attendance_date" required>
+        </div>
+        <button type="submit" class="btn btn-secondary">Search</button>
+    </form>
+    <div id="attendanceRecords"></div>
+    <p id="recordsMessage" class="message"></p>
+</section>
+{% endblock %}

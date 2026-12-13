@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Student Management | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div><h1>Student Management</h1><p class="muted">Enroll students and preserve existing face embeddings and attendance history.</p></div>
+</header>
+<section class="content-card">
+    <h2>Register student</h2>
+    <form id="adminStudentForm" class="form-grid">
+        <div><label for="adminStudentName">Name</label><input id="adminStudentName" name="name" maxlength="100" required></div>
+        <div><label for="adminStudentUsn">USN</label><input id="adminStudentUsn" name="usn" maxlength="30" required></div>
+        <div><label for="adminStudentClassroom">Classroom</label><select id="adminStudentClassroom" name="classroom_id" required></select></div>
+        <div><label for="adminStudentSemester">Semester</label><input id="adminStudentSemester" name="semester" maxlength="30"></div>
+        <div><label for="adminStudentPhoto">Initial reference photo</label><input id="adminStudentPhoto" type="file" name="reference_photo" accept=".jpg,.jpeg,.png,.webp" required></div>
+        <div class="consent-row"><label class="check-label"><input type="checkbox" name="consent" value="yes" required> Student consent is confirmed.</label></div>
+        <button type="submit" class="btn btn-primary" id="adminStudentButton">Register student</button>
+    </form>
+    <p id="adminStudentMessage" class="message"></p>
+</section>
+<section class="content-card">
+    <div class="section-heading"><h2>Registered students</h2><button type="button" class="btn btn-secondary" onclick="loadAdminStudents()">Refresh</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>Name</th><th>USN</th><th>Classroom</th><th>Semester</th><th>Face data</th><th>Actions</th></tr></thead><tbody id="adminStudentTable"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+</section>
+<section class="split-grid">
+    <div class="content-card">
+        <h2>Edit student</h2>
+        <form id="adminStudentEdit" class="form-grid">
+            <div><label for="adminStudentSelect">Student</label><select id="adminStudentSelect" required></select></div>
+            <div><label for="adminStudentEditName">Name</label><input id="adminStudentEditName" maxlength="100" required></div>
+            <div><label for="adminStudentEditUsn">USN</label><input id="adminStudentEditUsn" maxlength="30" required></div>
+            <div><label for="adminStudentEditClassroom">Classroom</label><select id="adminStudentEditClassroom" required></select></div>
+            <div><label for="adminStudentEditSemester">Semester</label><input id="adminStudentEditSemester" maxlength="30"></div>
+            <button type="submit" class="btn btn-primary">Save student</button>
+        </form>
+        <p id="adminStudentEditMessage" class="message"></p>
+    </div>
+    <div class="content-card">
+        <h2>Replace enrollment photo</h2>
+        <form id="adminStudentPhoto" class="form-grid">
+            <div><label for="adminStudentPhotoSelect">Student</label><select id="adminStudentPhotoSelect" required></select></div>
+            <div><label for="adminStudentReplacementPhoto">New reference photo</label><input id="adminStudentReplacementPhoto" type="file" accept=".jpg,.jpeg,.png,.webp" required></div>
+            <div class="consent-row"><label class="check-label"><input type="checkbox" id="adminStudentPhotoConsent" value="yes" required> Student consent is confirmed.</label></div>
+            <button type="submit" class="btn btn-secondary">Replace embedding</button>
+        </form>
+        <p id="adminStudentPhotoMessage" class="message"></p>
+    </div>
+</section>
+{% endblock %}

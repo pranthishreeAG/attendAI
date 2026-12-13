@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Administrator Reports | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Attendance Reports</h1>
+        <p class="muted">Review system-wide attendance by classroom, subject and teacher.</p>
+    </div>
+</header>
+
+<section class="content-card">
+    <form id="adminReportForm" class="form-grid">
+        <div>
+            <label for="adminReportTeacher">Teacher</label>
+            <select id="adminReportTeacher" name="teacher_id">
+                <option value="">All assigned teachers</option>
+            </select>
+        </div>
+        <div>
+            <label for="adminReportClassroom">Classroom</label>
+            <select id="adminReportClassroom" name="classroom_id" required></select>
+        </div>
+        <div>
+            <label for="adminReportSubject">Subject</label>
+            <select id="adminReportSubject" name="subject_id" required></select>
+        </div>
+        <div>
+            <label for="adminReportFrom">From</label>
+            <input id="adminReportFrom" type="date" name="from_date">
+        </div>
+        <div>
+            <label for="adminReportTo">To</label>
+            <input id="adminReportTo" type="date" name="to_date">
+        </div>
+        <button type="submit" class="btn btn-primary">Generate report</button>
+        <button type="button" class="btn btn-secondary" id="adminExportReport">Export CSV</button>
+    </form>
+    <p id="adminReportMessage" class="message"></p>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <h2>Attendance summary</h2>
+        <p id="adminReportMeta" class="muted"></p>
+    </div>
+    <div id="adminReportChart" class="chart-list"></div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th><th>USN</th><th>Conducted</th><th>Attended</th><th>Absent</th><th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="adminReportTable"><tr><td colspan="6">Choose filters and generate a report.</td></tr></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Teacher Management | AttendAI{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div>
+        <h1>Teacher Management</h1>
+        <p class="muted">Create and manage teacher accounts.</p>
+    </div>
+    <div class="teacher-info" id="adminBadge">Administrator portal</div>
+</header>
+
+<section class="content-card">
+    <h2>Create teacher</h2>
+    <form id="createTeacherForm" class="form-grid">
+        <div>
+            <label for="teacherName">Name</label>
+            <input type="text" id="teacherName" minlength="2" maxlength="100" required>
+        </div>
+        <div>
+            <label for="teacherEmail">Email address</label>
+            <input type="email" id="teacherEmail" maxlength="150" required>
+        </div>
+        <div>
+            <label for="teacherPassword">Password</label>
+            <input type="password" id="teacherPassword" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="createTeacherButton">Create teacher</button>
+    </form>
+    <p id="createTeacherMessage" class="message"></p>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <h2>Teachers</h2>
+        <span class="muted-inline" id="teacherTableCount">Loading...</span>
+    </div>
+    <div class="inline-form admin-filter-row">
+        <input type="search" id="teacherSearch" placeholder="Search name or email" aria-label="Search teachers">
+        <select id="teacherStatusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="teacherTableBody">
+                <tr><td colspan="4">Loading teachers...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p id="teacherListMessage" class="message"></p>
+</section>
+{% endblock %}
